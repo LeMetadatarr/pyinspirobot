@@ -1,48 +1,45 @@
-# PyInspiroBot
+# pyinspirobot
+<!-- agent-hint
+covers: what pyinspirobot is, how to install it and one first request
+source: pyinspirobot/__init__.py, pyproject.toml
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: docs/index.md
+-->
 
-A Python package to interact with InspiroBot (https://inspirobot.me/).
+pyinspirobot is a Python client for [InspiroBot](https://inspirobot.me), a site that makes images with a generated quote. It gets the URL of a new image, or the image bytes. It needs no key.
 
-## Installation
+It does not read the text of the quote, search old images or make other kinds of output of the site.
+
+You are responsible for the terms of [InspiroBot](https://inspirobot.me).
+
+## Install
+
+You need Python 3.11 or later. pyinspirobot is not on PyPI, so install from a clone.
 
 ```bash
-pip install pyinspirobot
+git clone https://github.com/LeMetadatarr/pyinspirobot
+cd pyinspirobot
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow .
 ```
 
-## Usage
+## Quickstart
 
-```python
-from pyinspirobot import InspiroBot, get_image_url, get_image
-
-# Using the class
-bot = InspiroBot()
-image_url = bot.get_image_url()
-print(image_url)  # e.g., 'https://generated.inspirobot.me/a/abcde12345.jpg'
-
-# Get Christmas-themed image
-xmas_url = bot.get_image_url(season='xmas')
-
-# Get the image data
-image_data = bot.get_image()
-with open('inspirobot.jpg', 'wb') as f:
-    f.write(image_data)
-
-# Using convenience functions
-url = get_image_url()
-img_data = get_image()
+```bash
+python -c 'from pyinspirobot import get_image_url; print(get_image_url())'
 ```
 
-## API
+It prints the URL of a new image, so your URL differs each time. The [client page](docs/client.md) has an example that runs offline.
 
-### InspiroBot
+## Documentation
 
-- `get_image_url(season: Optional[str] = None) -> str`
-- `get_image(season: Optional[str] = None) -> bytes`
-
-### Convenience functions
-
-- `get_image_url(season: Optional[str] = None) -> str`
-- `get_image(season: Optional[str] = None) -> bytes`
+| Page | What you get there |
+| :--- | :--- |
+| [Documentation index](docs/index.md) | The reading order |
+| [Get an image](docs/client.md) | Calls, errors, timeout and proxy |
 
 ## License
 
-MIT
+MIT, as the `LICENSE` file states.
