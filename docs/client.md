@@ -50,7 +50,7 @@ To save an image, write the bytes of `get_image()` to a file that you open in `w
 
 `pyinspirobot.get_image_url()` and `pyinspirobot.get_image()` do the same with a client of the default timeout.
 
-`season="xmas"` asks for a Christmas image. The client sends any other value to the site as it is.
+`season="xmas"` asks for a Christmas image. The client sends any other value to the site as it is, but it does not send an empty string.
 
 `get_image` makes two requests: one for the URL and one for the file. It does not tell you the URL.
 
@@ -63,7 +63,7 @@ The client sends `GET https://inspirobot.me/api/?generate=true`, with `season` w
 | Case | What you get |
 | :--- | :--- |
 | A network error, a timeout or an HTTP error | `requests.RequestException` |
-| A reply that is not a URL | `ValueError` |
+| A reply that is not a URL, an empty reply included | `ValueError` |
 
 The client does not retry and does not wait between calls. Add a pause when you make many calls.
 
