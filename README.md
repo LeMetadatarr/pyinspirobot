@@ -11,9 +11,7 @@ pyinspirobot is a Python client for [InspiroBot](https://inspirobot.me), a site 
 
 It does not read the text of the quote, search old images or make other kinds of output of the site.
 
-## Terms
-
-The terms of InspiroBot were not read, so this page states no limit and no permission. Read them on the [site](https://inspirobot.me) before you share or sell an image. The `robots.txt` of the site has no rules.
+You are responsible for the terms of [InspiroBot](https://inspirobot.me).
 
 ## Install
 
