@@ -1,54 +1,47 @@
-# PyInspiroBot
+# pyinspirobot
+<!-- agent-hint
+covers: what pyinspirobot is, how to install it and one first request
+source: pyinspirobot/__init__.py, pyproject.toml
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: docs/index.md
+-->
 
-PyInspiroBot is a Python package for [InspiroBot](https://inspirobot.me/), a service that generates inspirational quote images. The package wraps the InspiroBot API and returns an image URL or the raw image data.
+pyinspirobot is a Python client for [InspiroBot](https://inspirobot.me), a site that makes images with a generated quote. It gets the URL of a new image, or the image bytes. It needs no key.
 
-## Installation
+It does not read the text of the quote, search old images or make other kinds of output of the site.
+
+## Terms
+
+The terms of InspiroBot were not read, so this page states no limit and no permission. Read them on the [site](https://inspirobot.me) before you share or sell an image. The `robots.txt` of the site has no rules.
+
+## Install
+
+You need Python 3.11 or later. pyinspirobot is not on PyPI, so install from a clone.
 
 ```bash
-pip install pyinspirobot
+git clone https://github.com/LeMetadatarr/pyinspirobot
+cd pyinspirobot
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow .
 ```
 
-## Usage
+## Quickstart
 
-```python
-from pyinspirobot import InspiroBot, get_image_url, get_image
-
-# Using the class
-bot = InspiroBot()
-image_url = bot.get_image_url()
-print(image_url)  # e.g., 'https://generated.inspirobot.me/a/abcde12345.jpg'
-
-# Get Christmas-themed image
-xmas_url = bot.get_image_url(season='xmas')
-
-# Get the image data
-image_data = bot.get_image()
-with open('inspirobot.jpg', 'wb') as f:
-    f.write(image_data)
-
-# Using convenience functions
-url = get_image_url()
-img_data = get_image()
+```bash
+python -c 'from pyinspirobot import get_image_url; print(get_image_url())'
 ```
 
-## API
+It prints the URL of a new image, so your URL differs each time. The [client page](docs/client.md) has an example that runs offline.
 
-### InspiroBot
+## Documentation
 
-- `InspiroBot(timeout: float = 10)` — `timeout` bounds every HTTP request, in seconds.
-- `get_image_url(season: Optional[str] = None) -> str`
-- `get_image(season: Optional[str] = None) -> bytes`
-
-Both methods raise `requests.RequestException` on a failed request and `ValueError`
-if InspiroBot returns a response that is not a usable image URL.
-
-### Convenience functions
-
-- `get_image_url(season: Optional[str] = None) -> str`
-- `get_image(season: Optional[str] = None) -> bytes`
-
-See [docs/API_REFERENCE.md](docs/API_REFERENCE.md) for the InspiroBot API endpoint that this package uses.
+| Page | What you get there |
+| :--- | :--- |
+| [Documentation index](docs/index.md) | The reading order |
+| [Get an image](docs/client.md) | Calls, errors, timeout and proxy |
 
 ## License
 
-MIT
+MIT, as the `LICENSE` file states.
