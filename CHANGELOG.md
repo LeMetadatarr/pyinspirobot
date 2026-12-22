@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2a3](https://github.com/LeMetadatarr/pyinspirobot/tree/0.1.2a3) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyinspirobot/compare/0.1.2a2...0.1.2a3)
+
+**Merged pull requests:**
+
+- docs: name the host of the Christmas images [\#15](https://github.com/LeMetadatarr/pyinspirobot/pull/15) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.2a2](https://github.com/LeMetadatarr/pyinspirobot/tree/0.1.2a2) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyinspirobot/compare/0.1.2a1...0.1.2a2)
